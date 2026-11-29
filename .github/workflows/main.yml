@@ -1,0 +1,39 @@
+
+name: TinyLearn-1K - Verilog RTL Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  rtl-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compilar diseño y banco de pruebas
+        run: |
+          iverilog -g2012 -Wall \
+            -s tinylearn_phase5_tb \
+            -o phase5_sim \
+            Fase_5/tinylearn_top.v \
+            Fase_5/tinylearn_phase4_opt1.v \
+            Fase_5/tinylearn_phase5_tb.v
+
+      - name: Ejecutar pruebas RTL
+        run: |
+          vvp phase5_sim | tee simulation.log
+          if grep -q "ERROR" simulation.log; then
+            echo "Se detectaron errores en la simulación"
+            exit 1
+          fi
