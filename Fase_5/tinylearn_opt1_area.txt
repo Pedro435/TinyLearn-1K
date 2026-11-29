@@ -1,0 +1,1330 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, x86_64-w64-mingw32-g++ 16.1.0 -march=nocona -msahf -mtune=generic -O2 -fstack-protector-strong -O3)
+
+-- Running command `read_verilog tinylearn_top.v tinylearn_phase4_opt1.v; hierarchy -top tinylearn_top; synth -top tinylearn_top -flatten -noabc; dffunmap; dfflibmap -liberty sky130_liberty/sky130_fd_sc_hd__tt_025C_1v80.lib; abc -liberty sky130_liberty/sky130_fd_sc_hd__tt_025C_1v80.lib; clean; stat -liberty sky130_liberty/sky130_fd_sc_hd__tt_025C_1v80.lib' --
+
+1. Executing Verilog-2005 frontend: tinylearn_top.v
+Parsing Verilog input from `tinylearn_top.v' to AST representation.
+Generating RTLIL representation for module `\tinylearn_top'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: tinylearn_phase4_opt1.v
+Parsing Verilog input from `tinylearn_phase4_opt1.v' to AST representation.
+Generating RTLIL representation for module `\tinylearn_phase4'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Used module:     \tinylearn_phase4
+
+3.2. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Used module:     \tinylearn_phase4
+Removed 0 unused modules.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Used module:     \tinylearn_phase4
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Used module:     \tinylearn_phase4
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 12 switch rules as full_case in process $proc$tinylearn_phase4_opt1.v:58$4 in module tinylearn_phase4.
+Removed 1 dead cases from process $proc$tinylearn_phase4_opt1.v:44$1 in module tinylearn_phase4.
+Marked 1 switch rules as full_case in process $proc$tinylearn_phase4_opt1.v:44$1 in module tinylearn_phase4.
+Removed a total of 1 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 2 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~22 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+     1/13: $0\done[0:0]
+     2/13: $0\state[3:0]
+     3/13: $0\update_dir[0:0]
+     4/13: $0\acc[6:0]
+     5/13: $0\index[1:0]
+     6/13: $0\label_reg[0:0]
+     7/13: $0\x_reg[3:0]
+     8/13: $0\bias[3:0]
+     9/13: $0\w3[3:0]
+    10/13: $0\w2[3:0]
+    11/13: $0\w1[3:0]
+    12/13: $0\w0[3:0]
+    13/13: $0\prediction[0:0]
+Creating decoders for process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:54$2'.
+Creating decoders for process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:44$1'.
+     1/1: $1\selected_weight[3:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\tinylearn_phase4.\selected_input' from process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:54$2'.
+No latch inferred for signal `\tinylearn_phase4.\selected_weight' from process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:44$1'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\tinylearn_phase4.\prediction' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$255' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\done' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$256' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\w0' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$257' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\w1' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$258' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\w2' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$259' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\w3' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$260' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\bias' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$261' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\x_reg' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$262' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\label_reg' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$263' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\index' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$264' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\acc' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$265' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\update_dir' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$266' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\state' using process `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+  created $dff cell `$procdff$267' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 21 empty switches in `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+Removing empty process `tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:58$4'.
+Removing empty process `tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:54$2'.
+Found and cleaned up 1 empty switch in `\tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:44$1'.
+Removing empty process `tinylearn_phase4.$proc$tinylearn_phase4_opt1.v:44$1'.
+Cleaned up 22 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+<suppressed ~16 debug messages>
+Optimizing module tinylearn_top.
+
+4.3. Executing CHECK pass (checking for obvious problems).
+Checking module tinylearn_phase4...
+Checking module tinylearn_top...
+Found and reported 0 problems.
+
+4.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module tinylearn_phase4.
+<suppressed ~1 debug messages>
+
+4.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 64 unused wires.
+<suppressed ~1 debug messages>
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module tinylearn_top...
+Found and reported 0 problems.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 149 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Computing hashes of 122 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+<suppressed ~81 debug messages>
+Removed a total of 27 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~72 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 122 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Computing hashes of 121 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 28 unused wires.
+<suppressed ~1 debug messages>
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~72 debug messages>
+
+4.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+    New ctrl vector for $pmux cell $flatten\perceptron.$procmux$115: { $auto$opt_reduce.cc:135:opt_pmux$270 $flatten\perceptron.$procmux$120_CMP $flatten\perceptron.$procmux$106_CMP }
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 1 changes.
+
+4.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 122 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+
+4.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~71 debug messages>
+
+4.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 122 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+
+4.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing FSM pass (extract and optimize FSM).
+
+4.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register tinylearn_top.perceptron.state.
+
+4.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\perceptron.state' from module `\tinylearn_top'.
+  found $dff cell for state register: $flatten\perceptron.$procdff$267
+  root of input selection tree: $flatten\perceptron.$0\state[3:0]
+  found reset state: 4'0000 (guessed from mux tree)
+  found ctrl input: \ui_in [7]
+  found ctrl input: $flatten\perceptron.$procmux$56_CMP
+  found ctrl input: $flatten\perceptron.$procmux$164_CMP
+  found ctrl input: $flatten\perceptron.$procmux$116_CMP
+  found ctrl input: $flatten\perceptron.$procmux$120_CMP
+  found ctrl input: $flatten\perceptron.$procmux$246_CMP
+  found ctrl input: $flatten\perceptron.$procmux$105_CMP
+  found ctrl input: $flatten\perceptron.$procmux$106_CMP
+  found ctrl input: $flatten\perceptron.$procmux$139_CMP
+  found state code: 4'0000
+  found state code: 4'0111
+  found ctrl input: $flatten\perceptron.$eq$tinylearn_phase4_opt1.v:157$45_Y
+  found state code: 4'0110
+  found ctrl input: $flatten\perceptron.$logic_or$tinylearn_phase4_opt1.v:111$11_Y
+  found state code: 4'0101
+  found state code: 4'0100
+  found state code: 4'0011
+  found state code: 4'0010
+  found ctrl input: \ui_in [6]
+  found state code: 4'0001
+  found ctrl output: $flatten\perceptron.$procmux$139_CMP
+  found ctrl output: $flatten\perceptron.$procmux$106_CMP
+  found ctrl output: $flatten\perceptron.$procmux$105_CMP
+  found ctrl output: $flatten\perceptron.$procmux$246_CMP
+  found ctrl output: $flatten\perceptron.$procmux$120_CMP
+  found ctrl output: $flatten\perceptron.$procmux$116_CMP
+  found ctrl output: $flatten\perceptron.$procmux$164_CMP
+  found ctrl output: $flatten\perceptron.$procmux$56_CMP
+  ctrl inputs: { $flatten\perceptron.$logic_or$tinylearn_phase4_opt1.v:111$11_Y $flatten\perceptron.$eq$tinylearn_phase4_opt1.v:157$45_Y \ui_in [7:6] }
+  ctrl outputs: { $flatten\perceptron.$0\state[3:0] $flatten\perceptron.$procmux$56_CMP $flatten\perceptron.$procmux$105_CMP $flatten\perceptron.$procmux$106_CMP $flatten\perceptron.$procmux$116_CMP $flatten\perceptron.$procmux$120_CMP $flatten\perceptron.$procmux$139_CMP $flatten\perceptron.$procmux$164_CMP $flatten\perceptron.$procmux$246_CMP }
+  transition:     4'0000 4'--00 ->     4'0000 12'000000000100
+  transition:     4'0000 4'--01 ->     4'0001 12'000100000100
+  transition:     4'0000 4'--1- ->     4'0000 12'000000000100
+  transition:     4'0100 4'0-0- ->     4'0101 12'010100001000
+  transition:     4'0100 4'1-0- ->     4'0111 12'011100001000
+  transition:     4'0100 4'--1- ->     4'0000 12'000000001000
+  transition:     4'0010 4'-00- ->     4'0010 12'001001000000
+  transition:     4'0010 4'-10- ->     4'0011 12'001101000000
+  transition:     4'0010 4'--1- ->     4'0000 12'000001000000
+  transition:     4'0110 4'--0- ->     4'0111 12'011100000010
+  transition:     4'0110 4'--1- ->     4'0000 12'000000000010
+  transition:     4'0001 4'--0- ->     4'0010 12'001000100000
+  transition:     4'0001 4'--1- ->     4'0000 12'000000100000
+  transition:     4'0101 4'-00- ->     4'0101 12'010100010000
+  transition:     4'0101 4'-10- ->     4'0110 12'011000010000
+  transition:     4'0101 4'--1- ->     4'0000 12'000000010000
+  transition:     4'0011 4'--0- ->     4'0100 12'010000000001
+  transition:     4'0011 4'--1- ->     4'0000 12'000000000001
+  transition:     4'0111 4'--0- ->     4'0000 12'000010000000
+  transition:     4'0111 4'--1- ->     4'0000 12'000010000000
+
+4.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\perceptron.state$271' from module `\tinylearn_top'.
+  Merging pattern 4'--0- and 4'--1- from group (7 0 12'000010000000).
+  Merging pattern 4'--1- and 4'--0- from group (7 0 12'000010000000).
+
+4.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 15 unused cells and 15 unused wires.
+<suppressed ~16 debug messages>
+
+4.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\perceptron.state$271' from module `\tinylearn_top'.
+  Removing unused output signal $flatten\perceptron.$0\state[3:0] [0].
+  Removing unused output signal $flatten\perceptron.$0\state[3:0] [1].
+  Removing unused output signal $flatten\perceptron.$0\state[3:0] [2].
+  Removing unused output signal $flatten\perceptron.$0\state[3:0] [3].
+
+4.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\perceptron.state$271' from module `\tinylearn_top' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  0000 -> -------1
+  0100 -> ------1-
+  0010 -> -----1--
+  0110 -> ----1---
+  0001 -> ---1----
+  0101 -> --1-----
+  0011 -> -1------
+  0111 -> 1-------
+
+4.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\perceptron.state$271' from module `tinylearn_top':
+-------------------------------------
+
+  Information on FSM $fsm$\perceptron.state$271 (\perceptron.state):
+
+  Number of input signals:    4
+  Number of output signals:   8
+  Number of state bits:       8
+
+  Input signals:
+    0: \ui_in [6]
+    1: \ui_in [7]
+    2: $flatten\perceptron.$eq$tinylearn_phase4_opt1.v:157$45_Y
+    3: $flatten\perceptron.$logic_or$tinylearn_phase4_opt1.v:111$11_Y
+
+  Output signals:
+    0: $flatten\perceptron.$procmux$246_CMP
+    1: $flatten\perceptron.$procmux$164_CMP
+    2: $flatten\perceptron.$procmux$139_CMP
+    3: $flatten\perceptron.$procmux$120_CMP
+    4: $flatten\perceptron.$procmux$116_CMP
+    5: $flatten\perceptron.$procmux$106_CMP
+    6: $flatten\perceptron.$procmux$105_CMP
+    7: $flatten\perceptron.$procmux$56_CMP
+
+  State encoding:
+    0: 8'-------1  <RESET STATE>
+    1: 8'------1-
+    2: 8'-----1--
+    3: 8'----1---
+    4: 8'---1----
+    5: 8'--1-----
+    6: 8'-1------
+    7: 8'1-------
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'--00   ->     0 8'00000100
+      1:     0 4'--1-   ->     0 8'00000100
+      2:     0 4'--01   ->     4 8'00000100
+      3:     1 4'--1-   ->     0 8'00001000
+      4:     1 4'0-0-   ->     5 8'00001000
+      5:     1 4'1-0-   ->     7 8'00001000
+      6:     2 4'--1-   ->     0 8'01000000
+      7:     2 4'-00-   ->     2 8'01000000
+      8:     2 4'-10-   ->     6 8'01000000
+      9:     3 4'--1-   ->     0 8'00000010
+     10:     3 4'--0-   ->     7 8'00000010
+     11:     4 4'--1-   ->     0 8'00100000
+     12:     4 4'--0-   ->     2 8'00100000
+     13:     5 4'--1-   ->     0 8'00010000
+     14:     5 4'-10-   ->     3 8'00010000
+     15:     5 4'-00-   ->     5 8'00010000
+     16:     6 4'--1-   ->     0 8'00000001
+     17:     6 4'--0-   ->     1 8'00000001
+     18:     7 4'----   ->     0 8'10000000
+
+-------------------------------------
+
+4.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\perceptron.state$271' from module `\tinylearn_top'.
+
+4.10. Executing OPT pass (performing simple optimizations).
+
+4.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+<suppressed ~8 debug messages>
+
+4.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 134 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Computing hashes of 130 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+4.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 130 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\perceptron.$procdff$261 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$163_Y, Q = \perceptron.bias, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$335 ($sdff) from module tinylearn_top (D = $flatten\perceptron.$procmux$161_Y, Q = \perceptron.bias).
+Adding SRST signal on $flatten\perceptron.$procdff$260 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$179_Y, Q = \perceptron.w3, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$341 ($sdff) from module tinylearn_top (D = $flatten\perceptron.$procmux$173_Y, Q = \perceptron.w3).
+Adding SRST signal on $flatten\perceptron.$procdff$259 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$196_Y, Q = \perceptron.w2, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$347 ($sdff) from module tinylearn_top (D = $flatten\perceptron.$procmux$190_Y, Q = \perceptron.w2).
+Adding SRST signal on $flatten\perceptron.$procdff$258 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$214_Y, Q = \perceptron.w1, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$353 ($sdff) from module tinylearn_top (D = $flatten\perceptron.$procmux$208_Y, Q = \perceptron.w1).
+Adding SRST signal on $flatten\perceptron.$procdff$257 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$233_Y, Q = \perceptron.w0, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$359 ($sdff) from module tinylearn_top (D = $flatten\perceptron.$procmux$227_Y, Q = \perceptron.w0).
+Adding SRST signal on $flatten\perceptron.$procdff$256 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$55_Y, Q = \perceptron.done, rval = 1'0).
+Adding SRST signal on $flatten\perceptron.$procdff$255 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$245_Y, Q = \perceptron.prediction, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$366 ($sdff) from module tinylearn_top (D = $flatten\perceptron.$procmux$243_Y, Q = \perceptron.prediction).
+Adding SRST signal on $flatten\perceptron.$procdff$264 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$115_Y, Q = \perceptron.index, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$368 ($sdff) from module tinylearn_top (D = $flatten\perceptron.$procmux$115_Y, Q = \perceptron.index).
+Adding SRST signal on $flatten\perceptron.$procdff$265 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$104_Y, Q = \perceptron.acc, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$378 ($sdff) from module tinylearn_top (D = $flatten\perceptron.$procmux$104_Y, Q = \perceptron.acc).
+Adding SRST signal on $flatten\perceptron.$procdff$266 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$92_Y, Q = \perceptron.update_dir, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$386 ($sdff) from module tinylearn_top (D = $flatten\perceptron.$procmux$87_Y, Q = \perceptron.update_dir).
+Adding SRST signal on $flatten\perceptron.$procdff$263 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$138_Y, Q = \perceptron.label_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$392 ($sdff) from module tinylearn_top (D = \ui_in [4], Q = \perceptron.label_reg).
+Adding SRST signal on $flatten\perceptron.$procdff$262 ($dff) from module tinylearn_top (D = $flatten\perceptron.$procmux$152_Y, Q = \perceptron.x_reg, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$396 ($sdff) from module tinylearn_top (D = \ui_in [3:0], Q = \perceptron.x_reg).
+
+4.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 32 unused cells and 48 unused wires.
+<suppressed ~33 debug messages>
+
+4.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+<suppressed ~7 debug messages>
+
+4.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+4.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 119 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Computing hashes of 118 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+4.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 118 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+
+4.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell tinylearn_top.$auto$fsm_map.cc:77:implement_pattern_cache$310 ($eq).
+Removed top 1 bits (of 2) from port B of cell tinylearn_top.$flatten\perceptron.$procmux$211_CMP0 ($eq).
+Removed top 30 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:166$54 ($sub).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:166$54 ($sub).
+Removed top 28 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$gt$tinylearn_phase4_opt1.v:165$52 ($gt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:164$50 ($add).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:164$50 ($add).
+Removed top 28 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$lt$tinylearn_phase4_opt1.v:163$48 ($lt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:152$44 ($sub).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:152$44 ($sub).
+Removed top 28 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$gt$tinylearn_phase4_opt1.v:151$42 ($gt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:150$40 ($add).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:150$40 ($add).
+Removed top 28 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$lt$tinylearn_phase4_opt1.v:149$38 ($lt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:145$36 ($sub).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:145$36 ($sub).
+Removed top 28 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$gt$tinylearn_phase4_opt1.v:144$34 ($gt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:143$32 ($add).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:143$32 ($add).
+Removed top 28 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$lt$tinylearn_phase4_opt1.v:142$30 ($lt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:138$28 ($sub).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:138$28 ($sub).
+Removed top 28 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$gt$tinylearn_phase4_opt1.v:137$26 ($gt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:136$24 ($add).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:136$24 ($add).
+Removed top 28 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$lt$tinylearn_phase4_opt1.v:135$22 ($lt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:131$20 ($sub).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:131$20 ($sub).
+Removed top 28 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$gt$tinylearn_phase4_opt1.v:130$18 ($gt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:129$16 ($add).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:129$16 ($add).
+Removed top 28 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$lt$tinylearn_phase4_opt1.v:128$14 ($lt).
+Removed top 31 bits (of 32) from port B of cell tinylearn_top.$flatten\perceptron.$ge$tinylearn_phase4_opt1.v:103$8 ($ge).
+Removed top 28 bits (of 32) from wire tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:164$50_Y.
+Removed top 28 bits (of 32) from wire tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:129$16_Y.
+Removed top 28 bits (of 32) from wire tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:166$54_Y.
+Removed top 28 bits (of 32) from wire tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:136$24_Y.
+Removed top 28 bits (of 32) from wire tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:152$44_Y.
+Removed top 28 bits (of 32) from wire tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:131$20_Y.
+Removed top 28 bits (of 32) from wire tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:150$40_Y.
+Removed top 28 bits (of 32) from wire tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:138$28_Y.
+Removed top 28 bits (of 32) from wire tinylearn_top.$flatten\perceptron.$sub$tinylearn_phase4_opt1.v:145$36_Y.
+Removed top 28 bits (of 32) from wire tinylearn_top.$flatten\perceptron.$add$tinylearn_phase4_opt1.v:143$32_Y.
+
+4.12. Executing PEEPOPT pass (run peephole optimizers).
+
+4.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+4.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module tinylearn_top:
+  creating $macc model for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:100$7 ($add).
+  creating $macc model for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:164$50 ($add).
+  creating $macc model for $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:166$54 ($sub).
+  creating $macc model for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:150$40 ($add).
+  creating $macc model for $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:145$36 ($sub).
+  creating $macc model for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:95$5 ($add).
+  creating $macc model for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:143$32 ($add).
+  creating $macc model for $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:152$44 ($sub).
+  creating $macc model for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:129$16 ($add).
+  creating $macc model for $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:131$20 ($sub).
+  creating $macc model for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:136$24 ($add).
+  creating $macc model for $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:138$28 ($sub).
+  creating $alu model for $macc $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:138$28.
+  creating $alu model for $macc $flatten\perceptron.$add$tinylearn_phase4_opt1.v:136$24.
+  creating $alu model for $macc $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:131$20.
+  creating $alu model for $macc $flatten\perceptron.$add$tinylearn_phase4_opt1.v:129$16.
+  creating $alu model for $macc $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:152$44.
+  creating $alu model for $macc $flatten\perceptron.$add$tinylearn_phase4_opt1.v:143$32.
+  creating $alu model for $macc $flatten\perceptron.$add$tinylearn_phase4_opt1.v:95$5.
+  creating $alu model for $macc $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:145$36.
+  creating $alu model for $macc $flatten\perceptron.$add$tinylearn_phase4_opt1.v:150$40.
+  creating $alu model for $macc $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:166$54.
+  creating $alu model for $macc $flatten\perceptron.$add$tinylearn_phase4_opt1.v:164$50.
+  creating $alu model for $macc $flatten\perceptron.$add$tinylearn_phase4_opt1.v:100$7.
+  creating $alu model for $flatten\perceptron.$ge$tinylearn_phase4_opt1.v:103$8 ($ge): new $alu
+  creating $alu model for $flatten\perceptron.$lt$tinylearn_phase4_opt1.v:163$48 ($lt): new $alu
+  creating $alu model for $flatten\perceptron.$gt$tinylearn_phase4_opt1.v:165$52 ($gt): new $alu
+  creating $alu model for $flatten\perceptron.$gt$tinylearn_phase4_opt1.v:151$42 ($gt): new $alu
+  creating $alu model for $flatten\perceptron.$lt$tinylearn_phase4_opt1.v:149$38 ($lt): new $alu
+  creating $alu model for $flatten\perceptron.$gt$tinylearn_phase4_opt1.v:144$34 ($gt): new $alu
+  creating $alu model for $flatten\perceptron.$lt$tinylearn_phase4_opt1.v:128$14 ($lt): new $alu
+  creating $alu model for $flatten\perceptron.$gt$tinylearn_phase4_opt1.v:130$18 ($gt): new $alu
+  creating $alu model for $flatten\perceptron.$lt$tinylearn_phase4_opt1.v:135$22 ($lt): new $alu
+  creating $alu model for $flatten\perceptron.$gt$tinylearn_phase4_opt1.v:137$26 ($gt): new $alu
+  creating $alu model for $flatten\perceptron.$lt$tinylearn_phase4_opt1.v:142$30 ($lt): new $alu
+  creating $alu cell for $flatten\perceptron.$lt$tinylearn_phase4_opt1.v:142$30: $auto$alumacc.cc:512:replace_alu$421
+  creating $alu cell for $flatten\perceptron.$gt$tinylearn_phase4_opt1.v:137$26: $auto$alumacc.cc:512:replace_alu$428
+  creating $alu cell for $flatten\perceptron.$lt$tinylearn_phase4_opt1.v:135$22: $auto$alumacc.cc:512:replace_alu$441
+  creating $alu cell for $flatten\perceptron.$gt$tinylearn_phase4_opt1.v:130$18: $auto$alumacc.cc:512:replace_alu$448
+  creating $alu cell for $flatten\perceptron.$lt$tinylearn_phase4_opt1.v:128$14: $auto$alumacc.cc:512:replace_alu$461
+  creating $alu cell for $flatten\perceptron.$gt$tinylearn_phase4_opt1.v:144$34: $auto$alumacc.cc:512:replace_alu$468
+  creating $alu cell for $flatten\perceptron.$lt$tinylearn_phase4_opt1.v:149$38: $auto$alumacc.cc:512:replace_alu$481
+  creating $alu cell for $flatten\perceptron.$gt$tinylearn_phase4_opt1.v:151$42: $auto$alumacc.cc:512:replace_alu$488
+  creating $alu cell for $flatten\perceptron.$gt$tinylearn_phase4_opt1.v:165$52: $auto$alumacc.cc:512:replace_alu$501
+  creating $alu cell for $flatten\perceptron.$lt$tinylearn_phase4_opt1.v:163$48: $auto$alumacc.cc:512:replace_alu$514
+  creating $alu cell for $flatten\perceptron.$ge$tinylearn_phase4_opt1.v:103$8: $auto$alumacc.cc:512:replace_alu$521
+  creating $alu cell for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:100$7: $auto$alumacc.cc:512:replace_alu$536
+  creating $alu cell for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:164$50: $auto$alumacc.cc:512:replace_alu$539
+  creating $alu cell for $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:166$54: $auto$alumacc.cc:512:replace_alu$542
+  creating $alu cell for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:150$40: $auto$alumacc.cc:512:replace_alu$545
+  creating $alu cell for $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:145$36: $auto$alumacc.cc:512:replace_alu$548
+  creating $alu cell for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:95$5: $auto$alumacc.cc:512:replace_alu$551
+  creating $alu cell for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:143$32: $auto$alumacc.cc:512:replace_alu$554
+  creating $alu cell for $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:152$44: $auto$alumacc.cc:512:replace_alu$557
+  creating $alu cell for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:129$16: $auto$alumacc.cc:512:replace_alu$560
+  creating $alu cell for $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:131$20: $auto$alumacc.cc:512:replace_alu$563
+  creating $alu cell for $flatten\perceptron.$add$tinylearn_phase4_opt1.v:136$24: $auto$alumacc.cc:512:replace_alu$566
+  creating $alu cell for $flatten\perceptron.$sub$tinylearn_phase4_opt1.v:138$28: $auto$alumacc.cc:512:replace_alu$569
+  created 23 $alu and 0 $macc cells.
+
+4.15. Executing SHARE pass (SAT-based resource sharing).
+
+4.16. Executing OPT pass (performing simple optimizations).
+
+4.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+<suppressed ~3 debug messages>
+
+4.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 158 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+4.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 158 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~2 debug messages>
+
+4.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+4.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 157 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+
+4.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.17. Executing MEMORY pass.
+
+4.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+
+4.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+
+4.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+<suppressed ~24 debug messages>
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 161 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~1 debug messages>
+
+4.19.5. Finished fast OPT passes.
+
+4.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 161 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+    New ctrl vector for $pmux cell $flatten\perceptron.$procmux$115: $auto$opt_reduce.cc:135:opt_pmux$615
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 1 changes.
+
+4.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 162 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.21.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $flatten\perceptron.$procmux$161 in front of them:
+        $auto$alumacc.cc:512:replace_alu$539
+        $auto$alumacc.cc:512:replace_alu$542
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\perceptron.$procmux$173 in front of them:
+        $auto$alumacc.cc:512:replace_alu$545
+        $auto$alumacc.cc:512:replace_alu$557
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\perceptron.$procmux$190 in front of them:
+        $auto$alumacc.cc:512:replace_alu$554
+        $auto$alumacc.cc:512:replace_alu$548
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\perceptron.$procmux$208 in front of them:
+        $auto$alumacc.cc:512:replace_alu$566
+        $auto$alumacc.cc:512:replace_alu$569
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\perceptron.$procmux$227 in front of them:
+        $auto$alumacc.cc:512:replace_alu$560
+        $auto$alumacc.cc:512:replace_alu$563
+
+4.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 30 unused wires.
+<suppressed ~1 debug messages>
+
+4.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+<suppressed ~10 debug messages>
+
+4.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$619:
+      Old ports: A=4'1111, B=4'0001, Y=$auto$rtlil.cc:3390:Mux$620
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3390:Mux$620 [1]
+      New connections: { $auto$rtlil.cc:3390:Mux$620 [3:2] $auto$rtlil.cc:3390:Mux$620 [0] } = { $auto$rtlil.cc:3390:Mux$620 [1] $auto$rtlil.cc:3390:Mux$620 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$633:
+      Old ports: A=4'1111, B=4'0001, Y=$auto$rtlil.cc:3390:Mux$634
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3390:Mux$634 [1]
+      New connections: { $auto$rtlil.cc:3390:Mux$634 [3:2] $auto$rtlil.cc:3390:Mux$634 [0] } = { $auto$rtlil.cc:3390:Mux$634 [1] $auto$rtlil.cc:3390:Mux$634 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$626:
+      Old ports: A=4'1111, B=4'0001, Y=$auto$rtlil.cc:3390:Mux$627
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3390:Mux$627 [1]
+      New connections: { $auto$rtlil.cc:3390:Mux$627 [3:2] $auto$rtlil.cc:3390:Mux$627 [0] } = { $auto$rtlil.cc:3390:Mux$627 [1] $auto$rtlil.cc:3390:Mux$627 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$647:
+      Old ports: A=4'1111, B=4'0001, Y=$auto$rtlil.cc:3390:Mux$648
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3390:Mux$648 [1]
+      New connections: { $auto$rtlil.cc:3390:Mux$648 [3:2] $auto$rtlil.cc:3390:Mux$648 [0] } = { $auto$rtlil.cc:3390:Mux$648 [1] $auto$rtlil.cc:3390:Mux$648 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$640:
+      Old ports: A=4'1111, B=4'0001, Y=$auto$rtlil.cc:3390:Mux$641
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3390:Mux$641 [1]
+      New connections: { $auto$rtlil.cc:3390:Mux$641 [3:2] $auto$rtlil.cc:3390:Mux$641 [0] } = { $auto$rtlil.cc:3390:Mux$641 [1] $auto$rtlil.cc:3390:Mux$641 [1] 1'1 }
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 5 changes.
+
+4.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 157 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.21.14. Executing OPT_SHARE pass.
+
+4.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+4.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+<suppressed ~5 debug messages>
+
+4.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+4.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 157 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.21.22. Executing OPT_SHARE pass.
+
+4.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+
+4.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+
+4.21.26. Finished fast OPT passes. (There is nothing left to do.)
+
+4.22. Executing TECHMAP pass (map to technology primitives).
+
+4.22.1. Executing Verilog-2005 frontend: C:\msys64\ucrt64\bin\../share/yosys/techmap.v
+Parsing Verilog input from `C:\msys64\ucrt64\bin\../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$82dbbf18339f9c177cf323a2d12653b430c46f4d\_90_alu for cells of type $alu.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_90_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$b52b1c34c6942a4262a8b287ee6ae3a092dfc180\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$constmap:4700dd0864a20052c5af7bc43dd5a99bf9b14945$paramod$7fe1424d9d826b3a6286885bc851fafa5143be2b\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1286 debug messages>
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_top.
+<suppressed ~414 debug messages>
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 484 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Computing hashes of 427 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+<suppressed ~171 debug messages>
+Removed a total of 57 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_top..
+Removed 49 unused cells and 809 unused wires.
+<suppressed ~50 debug messages>
+
+4.23.5. Finished fast OPT passes.
+
+4.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `tinylearn_top'. Setting top module to tinylearn_top.
+
+4.24.1. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+
+4.24.2. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Removed 0 unused modules.
+
+4.25. Printing statistics.
+
+=== tinylearn_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      262 wires
+      498 wire bits
+       31 public wires
+       86 public wire bits
+        3 ports
+       17 port bits
+      378 cells
+      124   $_AND_
+        8   $_DFF_P_
+       16   $_MUX_
+       59   $_NOT_
+       68   $_OR_
+       36   $_SDFFE_PP0P_
+        1   $_SDFF_PP0_
+       65   $_XOR_
+        1   $scopeinfo
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module tinylearn_top...
+Found and reported 0 problems.
+
+5. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+6. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+6.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF cells in module `\tinylearn_top':
+  mapped 45 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Extracting gate netlist of module `\tinylearn_top' to `<abc-temp-dir>/input.blif'..
+Warning: ABC: merged SCL conversion failed, falling back to liberty format
+ABC: conversion output:
+"C:\msys64\ucrt64\bin\yosys-abc" -c "read_lib" no se reconoce como un comando interno o externo,
+
+programa o archivo por lotes ejecutable.
+
+Warning: ABC: Merged scl conversion failed, using liberty format
+
+7.1.1. Executed ABC.
+Extracted 405 gates and 458 wires to a netlist network with 52 inputs and 45 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w C:\msys64\home\ASUS\Verilog\Practica01_AND\TinyLearn-1K_Entrega\Fase_5/sky130_liberty/sky130_fd_sc_hd__tt_025C_1v80.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.06 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_0".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "C:\msys64\home\ASUS\Verilog\Practica01_AND\TinyLearn-1K_Entrega\Fase_5/sky130_liberty/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.11 sec
+ABC: Memory =   16.21 MB. Time =     0.11 sec
+ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:       37
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a41o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso1p_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:       30
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       30
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or3b_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:       15
+ABC RESULTS:        internal signals:      361
+ABC RESULTS:           input signals:       52
+ABC RESULTS:          output signals:       45
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 358 unused wires.
+
+8. Printing statistics.
+
+=== tinylearn_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      274        - wires
+      326        - wire bits
+       29        - public wires
+       81        - public wire bits
+        3        - ports
+       17        - port bits
+      291 2.36E+03 cells
+        1        -   $scopeinfo
+        5   43.792   sky130_fd_sc_hd__a2111oi_0
+        2   15.014   sky130_fd_sc_hd__a211oi_1
+        1    7.507   sky130_fd_sc_hd__a21o_1
+       37  185.178   sky130_fd_sc_hd__a21oi_1
+        2   17.517   sky130_fd_sc_hd__a221oi_1
+        1    10.01   sky130_fd_sc_hd__a222oi_1
+        4   35.034   sky130_fd_sc_hd__a22o_1
+        1    7.507   sky130_fd_sc_hd__a22oi_1
+        5    31.28   sky130_fd_sc_hd__a31oi_1
+        1    8.758   sky130_fd_sc_hd__a32oi_1
+        2   20.019   sky130_fd_sc_hd__a41o_1
+        8   50.048   sky130_fd_sc_hd__and2_0
+        8   30.029   sky130_fd_sc_hd__clkinv_1
+       45  900.864   sky130_fd_sc_hd__dfxtp_1
+        3   18.768   sky130_fd_sc_hd__lpflow_inputiso1p_1
+        6   37.536   sky130_fd_sc_hd__lpflow_isobufsrc_1
+       10  100.096   sky130_fd_sc_hd__mux2i_1
+        1   22.522   sky130_fd_sc_hd__mux4_2
+       30  112.608   sky130_fd_sc_hd__nand2_1
+        8   40.038   sky130_fd_sc_hd__nand3_1
+        6   45.043   sky130_fd_sc_hd__nand3b_1
+        4   25.024   sky130_fd_sc_hd__nand4_1
+        4   35.034   sky130_fd_sc_hd__nand4b_1
+       30  112.608   sky130_fd_sc_hd__nor2_1
+        2   12.512   sky130_fd_sc_hd__nor2b_1
+       10   50.048   sky130_fd_sc_hd__nor3_1
+        2   15.014   sky130_fd_sc_hd__nor3b_1
+        1    6.256   sky130_fd_sc_hd__nor4_1
+        4   35.034   sky130_fd_sc_hd__nor4b_1
+        1    10.01   sky130_fd_sc_hd__o211a_1
+        1    7.507   sky130_fd_sc_hd__o21a_1
+       22  110.106   sky130_fd_sc_hd__o21ai_0
+        2   15.014   sky130_fd_sc_hd__o31ai_1
+        3   26.275   sky130_fd_sc_hd__or3b_1
+        3   26.275   sky130_fd_sc_hd__xnor2_1
+       15  131.376   sky130_fd_sc_hd__xor2_1
+
+   Area for cell type $scopeinfo is unknown!
+
+   Chip area for module '\tinylearn_top': 2357.260800
+     of which used for sequential elements: 900.864000 (38.22%)
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: 1e4ef38705
+Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, x86_64-w64-mingw32-g++ 16.1.0 -march=nocona -msahf -mtune=generic -O2 -fstack-protector-strong -O3)
+Time spent: 1% 29x opt_expr (0 sec), 1% 23x opt_clean (0 sec), ...

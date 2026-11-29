@@ -1,0 +1,1474 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, x86_64-w64-mingw32-g++ 16.1.0 -march=nocona -msahf -mtune=generic -O2 -fstack-protector-strong -O3)
+
+-- Running command `read_verilog tinylearn_top.v tinylearn_phase4_original.v; hierarchy -top tinylearn_top; synth -top tinylearn_top; stat' --
+
+1. Executing Verilog-2005 frontend: tinylearn_top.v
+Parsing Verilog input from `tinylearn_top.v' to AST representation.
+Generating RTLIL representation for module `\tinylearn_top'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: tinylearn_phase4_original.v
+Parsing Verilog input from `tinylearn_phase4_original.v' to AST representation.
+Generating RTLIL representation for module `\tinylearn_phase4'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Used module:     \tinylearn_phase4
+
+3.2. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Used module:     \tinylearn_phase4
+Removed 0 unused modules.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Used module:     \tinylearn_phase4
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Used module:     \tinylearn_phase4
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 12 switch rules as full_case in process $proc$tinylearn_phase4_original.v:58$4 in module tinylearn_phase4.
+Removed 1 dead cases from process $proc$tinylearn_phase4_original.v:44$1 in module tinylearn_phase4.
+Marked 1 switch rules as full_case in process $proc$tinylearn_phase4_original.v:44$1 in module tinylearn_phase4.
+Removed a total of 1 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 2 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~22 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+     1/13: $0\done[0:0]
+     2/13: $0\state[3:0]
+     3/13: $0\update_dir[1:0]
+     4/13: $0\acc[6:0]
+     5/13: $0\index[1:0]
+     6/13: $0\label_reg[0:0]
+     7/13: $0\x_reg[3:0]
+     8/13: $0\bias[3:0]
+     9/13: $0\w3[3:0]
+    10/13: $0\w2[3:0]
+    11/13: $0\w1[3:0]
+    12/13: $0\w0[3:0]
+    13/13: $0\prediction[0:0]
+Creating decoders for process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:54$2'.
+Creating decoders for process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:44$1'.
+     1/1: $1\selected_weight[3:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\tinylearn_phase4.\selected_input' from process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:54$2'.
+No latch inferred for signal `\tinylearn_phase4.\selected_weight' from process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:44$1'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\tinylearn_phase4.\prediction' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$255' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\done' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$256' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\w0' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$257' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\w1' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$258' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\w2' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$259' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\w3' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$260' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\bias' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$261' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\x_reg' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$262' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\label_reg' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$263' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\index' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$264' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\acc' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$265' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\update_dir' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$266' with positive edge clock.
+Creating register for signal `\tinylearn_phase4.\state' using process `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+  created $dff cell `$procdff$267' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 21 empty switches in `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+Removing empty process `tinylearn_phase4.$proc$tinylearn_phase4_original.v:58$4'.
+Removing empty process `tinylearn_phase4.$proc$tinylearn_phase4_original.v:54$2'.
+Found and cleaned up 1 empty switch in `\tinylearn_phase4.$proc$tinylearn_phase4_original.v:44$1'.
+Removing empty process `tinylearn_phase4.$proc$tinylearn_phase4_original.v:44$1'.
+Cleaned up 22 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+<suppressed ~6 debug messages>
+Optimizing module tinylearn_top.
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 59 unused wires.
+<suppressed ~1 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module tinylearn_phase4...
+Checking module tinylearn_top...
+Found and reported 0 problems.
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 153 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Computing hashes of 122 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+<suppressed ~93 debug messages>
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 31 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~72 debug messages>
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 122 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Computing hashes of 121 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 1 cells.
+
+4.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 32 unused wires.
+<suppressed ~1 debug messages>
+
+4.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~72 debug messages>
+
+4.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+    New ctrl vector for $pmux cell $procmux$115: { $auto$opt_reduce.cc:135:opt_pmux$269 $procmux$120_CMP $procmux$106_CMP }
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 1 changes.
+
+4.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 122 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+
+4.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~71 debug messages>
+
+4.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 122 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+
+4.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.6.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.7. Executing FSM pass (extract and optimize FSM).
+
+4.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register tinylearn_phase4.state.
+Found FSM state register tinylearn_phase4.update_dir.
+
+4.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\tinylearn_phase4'.
+  found $dff cell for state register: $procdff$267
+  root of input selection tree: $0\state[3:0]
+  found reset state: 4'0000 (guessed from mux tree)
+  found ctrl input: \reset
+  found ctrl input: $procmux$56_CMP
+  found ctrl input: $procmux$164_CMP
+  found ctrl input: $procmux$116_CMP
+  found ctrl input: $procmux$120_CMP
+  found ctrl input: $procmux$246_CMP
+  found ctrl input: $procmux$105_CMP
+  found ctrl input: $procmux$106_CMP
+  found ctrl input: $procmux$139_CMP
+  found state code: 4'0000
+  found state code: 4'0111
+  found ctrl input: $eq$tinylearn_phase4_original.v:157$45_Y
+  found state code: 4'0110
+  found ctrl input: $logic_or$tinylearn_phase4_original.v:111$11_Y
+  found state code: 4'0101
+  found state code: 4'0100
+  found state code: 4'0011
+  found state code: 4'0010
+  found ctrl input: \start
+  found state code: 4'0001
+  found ctrl output: $procmux$56_CMP
+  found ctrl output: $procmux$120_CMP
+  found ctrl output: $procmux$105_CMP
+  found ctrl output: $procmux$106_CMP
+  found ctrl output: $procmux$139_CMP
+  found ctrl output: $procmux$164_CMP
+  found ctrl output: $procmux$116_CMP
+  found ctrl output: $procmux$246_CMP
+  ctrl inputs: { $eq$tinylearn_phase4_original.v:157$45_Y $logic_or$tinylearn_phase4_original.v:111$11_Y \start \reset }
+  ctrl outputs: { $procmux$246_CMP $procmux$164_CMP $procmux$139_CMP $procmux$120_CMP $procmux$116_CMP $procmux$106_CMP $procmux$105_CMP $procmux$56_CMP $0\state[3:0] }
+  transition:     4'0000 4'--00 ->     4'0000 12'001000000000
+  transition:     4'0000 4'--10 ->     4'0001 12'001000000001
+  transition:     4'0000 4'---1 ->     4'0000 12'001000000000
+  transition:     4'0100 4'-0-0 ->     4'0101 12'000100000101
+  transition:     4'0100 4'-1-0 ->     4'0111 12'000100000111
+  transition:     4'0100 4'---1 ->     4'0000 12'000100000000
+  transition:     4'0010 4'0--0 ->     4'0010 12'000000100010
+  transition:     4'0010 4'1--0 ->     4'0011 12'000000100011
+  transition:     4'0010 4'---1 ->     4'0000 12'000000100000
+  transition:     4'0110 4'---0 ->     4'0111 12'010000000111
+  transition:     4'0110 4'---1 ->     4'0000 12'010000000000
+  transition:     4'0001 4'---0 ->     4'0010 12'000001000010
+  transition:     4'0001 4'---1 ->     4'0000 12'000001000000
+  transition:     4'0101 4'0--0 ->     4'0101 12'000010000101
+  transition:     4'0101 4'1--0 ->     4'0110 12'000010000110
+  transition:     4'0101 4'---1 ->     4'0000 12'000010000000
+  transition:     4'0011 4'---0 ->     4'0100 12'100000000100
+  transition:     4'0011 4'---1 ->     4'0000 12'100000000000
+  transition:     4'0111 4'---0 ->     4'0000 12'000000010000
+  transition:     4'0111 4'---1 ->     4'0000 12'000000010000
+Extracting FSM `\update_dir' from module `\tinylearn_phase4'.
+  found $dff cell for state register: $procdff$266
+  root of input selection tree: $0\update_dir[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \reset
+  found ctrl input: $procmux$120_CMP
+  found ctrl input: $logic_or$tinylearn_phase4_original.v:111$11_Y
+  found ctrl input: \label_reg
+  found state code: 2'11
+  found state code: 2'01
+  found state code: 2'00
+  found ctrl output: $eq$tinylearn_phase4_original.v:128$13_Y
+  found ctrl output: $eq$tinylearn_phase4_original.v:130$17_Y
+  ctrl inputs: { $procmux$120_CMP $logic_or$tinylearn_phase4_original.v:111$11_Y \label_reg \reset }
+  ctrl outputs: { $eq$tinylearn_phase4_original.v:130$17_Y $eq$tinylearn_phase4_original.v:128$13_Y $0\update_dir[1:0] }
+  transition:       2'00 4'0--0 ->       2'00 4'0000
+  transition:       2'00 4'1000 ->       2'11 4'0011
+  transition:       2'00 4'1010 ->       2'01 4'0001
+  transition:       2'00 4'11-0 ->       2'00 4'0000
+  transition:       2'00 4'---1 ->       2'00 4'0000
+  transition:       2'01 4'0--0 ->       2'01 4'0101
+  transition:       2'01 4'1000 ->       2'11 4'0111
+  transition:       2'01 4'1010 ->       2'01 4'0101
+  transition:       2'01 4'11-0 ->       2'01 4'0101
+  transition:       2'01 4'---1 ->       2'00 4'0100
+  transition:       2'11 4'0--0 ->       2'11 4'1011
+  transition:       2'11 4'1000 ->       2'11 4'1011
+  transition:       2'11 4'1010 ->       2'01 4'1001
+  transition:       2'11 4'11-0 ->       2'11 4'1011
+  transition:       2'11 4'---1 ->       2'00 4'1000
+
+4.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\update_dir$280' from module `\tinylearn_phase4'.
+Optimizing FSM `$fsm$\state$270' from module `\tinylearn_phase4'.
+  Merging pattern 4'---0 and 4'---1 from group (7 0 12'000000010000).
+  Merging pattern 4'---1 and 4'---0 from group (7 0 12'000000010000).
+
+4.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 22 unused cells and 22 unused wires.
+<suppressed ~23 debug messages>
+
+4.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$270' from module `\tinylearn_phase4'.
+  Removing unused output signal $0\state[3:0] [0].
+  Removing unused output signal $0\state[3:0] [1].
+  Removing unused output signal $0\state[3:0] [2].
+  Removing unused output signal $0\state[3:0] [3].
+Optimizing FSM `$fsm$\update_dir$280' from module `\tinylearn_phase4'.
+  Removing unused output signal $0\update_dir[1:0] [0].
+  Removing unused output signal $0\update_dir[1:0] [1].
+
+4.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$270' from module `\tinylearn_phase4' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  0000 -> -------1
+  0100 -> ------1-
+  0010 -> -----1--
+  0110 -> ----1---
+  0001 -> ---1----
+  0101 -> --1-----
+  0011 -> -1------
+  0111 -> 1-------
+Recoding FSM `$fsm$\update_dir$280' from module `\tinylearn_phase4' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  01 -> -1-
+  11 -> 1--
+
+4.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$270' from module `tinylearn_phase4':
+-------------------------------------
+
+  Information on FSM $fsm$\state$270 (\state):
+
+  Number of input signals:    4
+  Number of output signals:   8
+  Number of state bits:       8
+
+  Input signals:
+    0: \reset
+    1: \start
+    2: $logic_or$tinylearn_phase4_original.v:111$11_Y
+    3: $eq$tinylearn_phase4_original.v:157$45_Y
+
+  Output signals:
+    0: $procmux$56_CMP
+    1: $procmux$105_CMP
+    2: $procmux$106_CMP
+    3: $procmux$116_CMP
+    4: $procmux$120_CMP
+    5: $procmux$139_CMP
+    6: $procmux$164_CMP
+    7: $procmux$246_CMP
+
+  State encoding:
+    0: 8'-------1  <RESET STATE>
+    1: 8'------1-
+    2: 8'-----1--
+    3: 8'----1---
+    4: 8'---1----
+    5: 8'--1-----
+    6: 8'-1------
+    7: 8'1-------
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'--00   ->     0 8'00100000
+      1:     0 4'---1   ->     0 8'00100000
+      2:     0 4'--10   ->     4 8'00100000
+      3:     1 4'---1   ->     0 8'00010000
+      4:     1 4'-0-0   ->     5 8'00010000
+      5:     1 4'-1-0   ->     7 8'00010000
+      6:     2 4'---1   ->     0 8'00000010
+      7:     2 4'0--0   ->     2 8'00000010
+      8:     2 4'1--0   ->     6 8'00000010
+      9:     3 4'---1   ->     0 8'01000000
+     10:     3 4'---0   ->     7 8'01000000
+     11:     4 4'---1   ->     0 8'00000100
+     12:     4 4'---0   ->     2 8'00000100
+     13:     5 4'---1   ->     0 8'00001000
+     14:     5 4'1--0   ->     3 8'00001000
+     15:     5 4'0--0   ->     5 8'00001000
+     16:     6 4'---1   ->     0 8'10000000
+     17:     6 4'---0   ->     1 8'10000000
+     18:     7 4'----   ->     0 8'00000001
+
+-------------------------------------
+
+FSM `$fsm$\update_dir$280' from module `tinylearn_phase4':
+-------------------------------------
+
+  Information on FSM $fsm$\update_dir$280 (\update_dir):
+
+  Number of input signals:    4
+  Number of output signals:   2
+  Number of state bits:       3
+
+  Input signals:
+    0: \reset
+    1: \label_reg
+    2: $logic_or$tinylearn_phase4_original.v:111$11_Y
+    3: $procmux$120_CMP
+
+  Output signals:
+    0: $eq$tinylearn_phase4_original.v:128$13_Y
+    1: $eq$tinylearn_phase4_original.v:130$17_Y
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'11-0   ->     0 2'00
+      1:     0 4'0--0   ->     0 2'00
+      2:     0 4'---1   ->     0 2'00
+      3:     0 4'1010   ->     1 2'00
+      4:     0 4'1000   ->     2 2'00
+      5:     1 4'---1   ->     0 2'01
+      6:     1 4'1010   ->     1 2'01
+      7:     1 4'11-0   ->     1 2'01
+      8:     1 4'0--0   ->     1 2'01
+      9:     1 4'1000   ->     2 2'01
+     10:     2 4'---1   ->     0 2'10
+     11:     2 4'1010   ->     1 2'10
+     12:     2 4'1000   ->     2 2'10
+     13:     2 4'11-0   ->     2 2'10
+     14:     2 4'0--0   ->     2 2'10
+
+-------------------------------------
+
+4.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$270' from module `\tinylearn_phase4'.
+Mapping FSM `$fsm$\update_dir$280' from module `\tinylearn_phase4'.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+<suppressed ~12 debug messages>
+Optimizing module tinylearn_top.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 145 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Computing hashes of 137 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 8 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~59 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 137 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$260 ($dff) from module tinylearn_phase4 (D = $procmux$179_Y, Q = \w3, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$375 ($sdff) from module tinylearn_phase4 (D = $procmux$173_Y, Q = \w3).
+Adding SRST signal on $procdff$261 ($dff) from module tinylearn_phase4 (D = $procmux$163_Y, Q = \bias, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$381 ($sdff) from module tinylearn_phase4 (D = $procmux$161_Y, Q = \bias).
+Adding SRST signal on $procdff$264 ($dff) from module tinylearn_phase4 (D = $procmux$115_Y, Q = \index, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$387 ($sdff) from module tinylearn_phase4 (D = $procmux$115_Y, Q = \index).
+Adding SRST signal on $procdff$263 ($dff) from module tinylearn_phase4 (D = $procmux$138_Y, Q = \label_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$397 ($sdff) from module tinylearn_phase4 (D = \label, Q = \label_reg).
+Adding SRST signal on $procdff$255 ($dff) from module tinylearn_phase4 (D = $procmux$245_Y, Q = \prediction, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$401 ($sdff) from module tinylearn_phase4 (D = $procmux$243_Y, Q = \prediction).
+Adding SRST signal on $procdff$256 ($dff) from module tinylearn_phase4 (D = $procmux$55_Y, Q = \done, rval = 1'0).
+Adding SRST signal on $procdff$257 ($dff) from module tinylearn_phase4 (D = $procmux$233_Y, Q = \w0, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$404 ($sdff) from module tinylearn_phase4 (D = $procmux$227_Y, Q = \w0).
+Adding SRST signal on $procdff$265 ($dff) from module tinylearn_phase4 (D = $procmux$104_Y, Q = \acc, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$410 ($sdff) from module tinylearn_phase4 (D = $procmux$104_Y, Q = \acc).
+Adding SRST signal on $procdff$258 ($dff) from module tinylearn_phase4 (D = $procmux$214_Y, Q = \w1, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$418 ($sdff) from module tinylearn_phase4 (D = $procmux$208_Y, Q = \w1).
+Adding SRST signal on $procdff$262 ($dff) from module tinylearn_phase4 (D = $procmux$152_Y, Q = \x_reg, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$424 ($sdff) from module tinylearn_phase4 (D = \x, Q = \x_reg).
+Adding SRST signal on $procdff$259 ($dff) from module tinylearn_phase4 (D = $procmux$196_Y, Q = \w2, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$428 ($sdff) from module tinylearn_phase4 (D = $procmux$190_Y, Q = \w2).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 29 unused cells and 55 unused wires.
+<suppressed ~30 debug messages>
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+<suppressed ~7 debug messages>
+Optimizing module tinylearn_top.
+
+4.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+4.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 127 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Computing hashes of 126 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 1 cells.
+
+4.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+4.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 126 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+
+4.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell tinylearn_phase4.$auto$opt_dff.cc:235:make_patterns_logic$415 ($ne).
+Removed top 31 bits (of 32) from port B of cell tinylearn_phase4.$ge$tinylearn_phase4_original.v:103$8 ($ge).
+Removed top 28 bits (of 32) from port B of cell tinylearn_phase4.$lt$tinylearn_phase4_original.v:128$14 ($lt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_phase4.$add$tinylearn_phase4_original.v:129$16 ($add).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_phase4.$add$tinylearn_phase4_original.v:129$16 ($add).
+Removed top 28 bits (of 32) from port B of cell tinylearn_phase4.$gt$tinylearn_phase4_original.v:130$18 ($gt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_phase4.$sub$tinylearn_phase4_original.v:131$20 ($sub).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_phase4.$sub$tinylearn_phase4_original.v:131$20 ($sub).
+Removed top 28 bits (of 32) from port B of cell tinylearn_phase4.$lt$tinylearn_phase4_original.v:135$22 ($lt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_phase4.$add$tinylearn_phase4_original.v:136$24 ($add).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_phase4.$add$tinylearn_phase4_original.v:136$24 ($add).
+Removed top 28 bits (of 32) from port B of cell tinylearn_phase4.$gt$tinylearn_phase4_original.v:137$26 ($gt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_phase4.$sub$tinylearn_phase4_original.v:138$28 ($sub).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_phase4.$sub$tinylearn_phase4_original.v:138$28 ($sub).
+Removed top 28 bits (of 32) from port B of cell tinylearn_phase4.$lt$tinylearn_phase4_original.v:142$30 ($lt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_phase4.$add$tinylearn_phase4_original.v:143$32 ($add).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_phase4.$add$tinylearn_phase4_original.v:143$32 ($add).
+Removed top 28 bits (of 32) from port B of cell tinylearn_phase4.$gt$tinylearn_phase4_original.v:144$34 ($gt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_phase4.$sub$tinylearn_phase4_original.v:145$36 ($sub).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_phase4.$sub$tinylearn_phase4_original.v:145$36 ($sub).
+Removed top 28 bits (of 32) from port B of cell tinylearn_phase4.$lt$tinylearn_phase4_original.v:149$38 ($lt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_phase4.$add$tinylearn_phase4_original.v:150$40 ($add).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_phase4.$add$tinylearn_phase4_original.v:150$40 ($add).
+Removed top 28 bits (of 32) from port B of cell tinylearn_phase4.$gt$tinylearn_phase4_original.v:151$42 ($gt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_phase4.$sub$tinylearn_phase4_original.v:152$44 ($sub).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_phase4.$sub$tinylearn_phase4_original.v:152$44 ($sub).
+Removed top 28 bits (of 32) from port B of cell tinylearn_phase4.$lt$tinylearn_phase4_original.v:163$48 ($lt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_phase4.$add$tinylearn_phase4_original.v:164$50 ($add).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_phase4.$add$tinylearn_phase4_original.v:164$50 ($add).
+Removed top 28 bits (of 32) from port B of cell tinylearn_phase4.$gt$tinylearn_phase4_original.v:165$52 ($gt).
+Removed top 30 bits (of 32) from port B of cell tinylearn_phase4.$sub$tinylearn_phase4_original.v:166$54 ($sub).
+Removed top 28 bits (of 32) from port Y of cell tinylearn_phase4.$sub$tinylearn_phase4_original.v:166$54 ($sub).
+Removed top 1 bits (of 2) from port B of cell tinylearn_phase4.$procmux$253_CMP0 ($eq).
+Removed top 28 bits (of 32) from wire tinylearn_phase4.$sub$tinylearn_phase4_original.v:166$54_Y.
+Removed top 28 bits (of 32) from wire tinylearn_phase4.$add$tinylearn_phase4_original.v:164$50_Y.
+Removed top 28 bits (of 32) from wire tinylearn_phase4.$sub$tinylearn_phase4_original.v:152$44_Y.
+Removed top 28 bits (of 32) from wire tinylearn_phase4.$add$tinylearn_phase4_original.v:150$40_Y.
+Removed top 28 bits (of 32) from wire tinylearn_phase4.$sub$tinylearn_phase4_original.v:145$36_Y.
+Removed top 28 bits (of 32) from wire tinylearn_phase4.$add$tinylearn_phase4_original.v:143$32_Y.
+Removed top 28 bits (of 32) from wire tinylearn_phase4.$sub$tinylearn_phase4_original.v:138$28_Y.
+Removed top 28 bits (of 32) from wire tinylearn_phase4.$add$tinylearn_phase4_original.v:136$24_Y.
+Removed top 28 bits (of 32) from wire tinylearn_phase4.$sub$tinylearn_phase4_original.v:131$20_Y.
+Removed top 28 bits (of 32) from wire tinylearn_phase4.$add$tinylearn_phase4_original.v:129$16_Y.
+
+4.10. Executing PEEPOPT pass (run peephole optimizers).
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+4.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module tinylearn_phase4:
+  creating $macc model for $sub$tinylearn_phase4_original.v:166$54 ($sub).
+  creating $macc model for $add$tinylearn_phase4_original.v:164$50 ($add).
+  creating $macc model for $add$tinylearn_phase4_original.v:160$46 ($add).
+  creating $macc model for $sub$tinylearn_phase4_original.v:152$44 ($sub).
+  creating $macc model for $add$tinylearn_phase4_original.v:150$40 ($add).
+  creating $macc model for $sub$tinylearn_phase4_original.v:145$36 ($sub).
+  creating $macc model for $add$tinylearn_phase4_original.v:143$32 ($add).
+  creating $macc model for $sub$tinylearn_phase4_original.v:138$28 ($sub).
+  creating $macc model for $add$tinylearn_phase4_original.v:136$24 ($add).
+  creating $macc model for $sub$tinylearn_phase4_original.v:131$20 ($sub).
+  creating $macc model for $add$tinylearn_phase4_original.v:129$16 ($add).
+  creating $macc model for $add$tinylearn_phase4_original.v:95$5 ($add).
+  creating $alu model for $macc $add$tinylearn_phase4_original.v:95$5.
+  creating $alu model for $macc $add$tinylearn_phase4_original.v:129$16.
+  creating $alu model for $macc $sub$tinylearn_phase4_original.v:131$20.
+  creating $alu model for $macc $add$tinylearn_phase4_original.v:136$24.
+  creating $alu model for $macc $sub$tinylearn_phase4_original.v:138$28.
+  creating $alu model for $macc $add$tinylearn_phase4_original.v:143$32.
+  creating $alu model for $macc $sub$tinylearn_phase4_original.v:145$36.
+  creating $alu model for $macc $add$tinylearn_phase4_original.v:150$40.
+  creating $alu model for $macc $sub$tinylearn_phase4_original.v:152$44.
+  creating $alu model for $macc $add$tinylearn_phase4_original.v:160$46.
+  creating $alu model for $macc $add$tinylearn_phase4_original.v:164$50.
+  creating $alu model for $macc $sub$tinylearn_phase4_original.v:166$54.
+  creating $alu model for $gt$tinylearn_phase4_original.v:165$52 ($gt): new $alu
+  creating $alu model for $lt$tinylearn_phase4_original.v:163$48 ($lt): new $alu
+  creating $alu model for $gt$tinylearn_phase4_original.v:151$42 ($gt): new $alu
+  creating $alu model for $lt$tinylearn_phase4_original.v:149$38 ($lt): new $alu
+  creating $alu model for $gt$tinylearn_phase4_original.v:144$34 ($gt): new $alu
+  creating $alu model for $lt$tinylearn_phase4_original.v:142$30 ($lt): new $alu
+  creating $alu model for $gt$tinylearn_phase4_original.v:137$26 ($gt): new $alu
+  creating $alu model for $lt$tinylearn_phase4_original.v:135$22 ($lt): new $alu
+  creating $alu model for $gt$tinylearn_phase4_original.v:130$18 ($gt): new $alu
+  creating $alu model for $lt$tinylearn_phase4_original.v:128$14 ($lt): new $alu
+  creating $alu model for $ge$tinylearn_phase4_original.v:103$8 ($ge): new $alu
+  creating $alu cell for $ge$tinylearn_phase4_original.v:103$8: $auto$alumacc.cc:512:replace_alu$455
+  creating $alu cell for $lt$tinylearn_phase4_original.v:128$14: $auto$alumacc.cc:512:replace_alu$470
+  creating $alu cell for $gt$tinylearn_phase4_original.v:130$18: $auto$alumacc.cc:512:replace_alu$477
+  creating $alu cell for $lt$tinylearn_phase4_original.v:135$22: $auto$alumacc.cc:512:replace_alu$490
+  creating $alu cell for $gt$tinylearn_phase4_original.v:137$26: $auto$alumacc.cc:512:replace_alu$497
+  creating $alu cell for $lt$tinylearn_phase4_original.v:142$30: $auto$alumacc.cc:512:replace_alu$510
+  creating $alu cell for $gt$tinylearn_phase4_original.v:144$34: $auto$alumacc.cc:512:replace_alu$517
+  creating $alu cell for $lt$tinylearn_phase4_original.v:149$38: $auto$alumacc.cc:512:replace_alu$530
+  creating $alu cell for $gt$tinylearn_phase4_original.v:151$42: $auto$alumacc.cc:512:replace_alu$537
+  creating $alu cell for $lt$tinylearn_phase4_original.v:163$48: $auto$alumacc.cc:512:replace_alu$550
+  creating $alu cell for $gt$tinylearn_phase4_original.v:165$52: $auto$alumacc.cc:512:replace_alu$557
+  creating $alu cell for $sub$tinylearn_phase4_original.v:166$54: $auto$alumacc.cc:512:replace_alu$570
+  creating $alu cell for $add$tinylearn_phase4_original.v:164$50: $auto$alumacc.cc:512:replace_alu$573
+  creating $alu cell for $add$tinylearn_phase4_original.v:160$46: $auto$alumacc.cc:512:replace_alu$576
+  creating $alu cell for $sub$tinylearn_phase4_original.v:152$44: $auto$alumacc.cc:512:replace_alu$579
+  creating $alu cell for $add$tinylearn_phase4_original.v:150$40: $auto$alumacc.cc:512:replace_alu$582
+  creating $alu cell for $sub$tinylearn_phase4_original.v:145$36: $auto$alumacc.cc:512:replace_alu$585
+  creating $alu cell for $add$tinylearn_phase4_original.v:143$32: $auto$alumacc.cc:512:replace_alu$588
+  creating $alu cell for $sub$tinylearn_phase4_original.v:138$28: $auto$alumacc.cc:512:replace_alu$591
+  creating $alu cell for $add$tinylearn_phase4_original.v:136$24: $auto$alumacc.cc:512:replace_alu$594
+  creating $alu cell for $sub$tinylearn_phase4_original.v:131$20: $auto$alumacc.cc:512:replace_alu$597
+  creating $alu cell for $add$tinylearn_phase4_original.v:129$16: $auto$alumacc.cc:512:replace_alu$600
+  creating $alu cell for $add$tinylearn_phase4_original.v:95$5: $auto$alumacc.cc:512:replace_alu$603
+  created 23 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module tinylearn_top:
+  created 0 $alu and 0 $macc cells.
+
+4.13. Executing SHARE pass (SAT-based resource sharing).
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+<suppressed ~3 debug messages>
+Optimizing module tinylearn_top.
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 166 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 166 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~2 debug messages>
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+4.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 165 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+
+4.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.15. Executing MEMORY pass.
+
+4.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+
+4.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+
+4.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+
+4.17. Executing OPT pass (performing simple optimizations).
+
+4.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+<suppressed ~23 debug messages>
+Optimizing module tinylearn_top.
+
+4.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 170 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 30 unused wires.
+<suppressed ~1 debug messages>
+
+4.17.5. Finished fast OPT passes.
+
+4.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 170 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+    New ctrl vector for $pmux cell $procmux$115: $auto$opt_reduce.cc:135:opt_pmux$649
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 1 changes.
+
+4.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 171 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.19.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $procmux$173 in front of them:
+        $auto$alumacc.cc:512:replace_alu$582
+        $auto$alumacc.cc:512:replace_alu$579
+
+    Found cells that share an operand and can be merged by moving the $mux $procmux$161 in front of them:
+        $auto$alumacc.cc:512:replace_alu$573
+        $auto$alumacc.cc:512:replace_alu$570
+
+    Found cells that share an operand and can be merged by moving the $mux $procmux$190 in front of them:
+        $auto$alumacc.cc:512:replace_alu$588
+        $auto$alumacc.cc:512:replace_alu$585
+
+    Found cells that share an operand and can be merged by moving the $mux $procmux$208 in front of them:
+        $auto$alumacc.cc:512:replace_alu$594
+        $auto$alumacc.cc:512:replace_alu$591
+
+    Found cells that share an operand and can be merged by moving the $mux $procmux$227 in front of them:
+        $auto$alumacc.cc:512:replace_alu$600
+        $auto$alumacc.cc:512:replace_alu$597
+
+4.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 30 unused wires.
+<suppressed ~1 debug messages>
+
+4.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+<suppressed ~10 debug messages>
+Optimizing module tinylearn_top.
+
+4.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$660:
+      Old ports: A=4'1111, B=4'0001, Y=$auto$rtlil.cc:3390:Mux$661
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3390:Mux$661 [1]
+      New connections: { $auto$rtlil.cc:3390:Mux$661 [3:2] $auto$rtlil.cc:3390:Mux$661 [0] } = { $auto$rtlil.cc:3390:Mux$661 [1] $auto$rtlil.cc:3390:Mux$661 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$653:
+      Old ports: A=4'1111, B=4'0001, Y=$auto$rtlil.cc:3390:Mux$654
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3390:Mux$654 [1]
+      New connections: { $auto$rtlil.cc:3390:Mux$654 [3:2] $auto$rtlil.cc:3390:Mux$654 [0] } = { $auto$rtlil.cc:3390:Mux$654 [1] $auto$rtlil.cc:3390:Mux$654 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$667:
+      Old ports: A=4'1111, B=4'0001, Y=$auto$rtlil.cc:3390:Mux$668
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3390:Mux$668 [1]
+      New connections: { $auto$rtlil.cc:3390:Mux$668 [3:2] $auto$rtlil.cc:3390:Mux$668 [0] } = { $auto$rtlil.cc:3390:Mux$668 [1] $auto$rtlil.cc:3390:Mux$668 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$674:
+      Old ports: A=4'1111, B=4'0001, Y=$auto$rtlil.cc:3390:Mux$675
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3390:Mux$675 [1]
+      New connections: { $auto$rtlil.cc:3390:Mux$675 [3:2] $auto$rtlil.cc:3390:Mux$675 [0] } = { $auto$rtlil.cc:3390:Mux$675 [1] $auto$rtlil.cc:3390:Mux$675 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$681:
+      Old ports: A=4'1111, B=4'0001, Y=$auto$rtlil.cc:3390:Mux$682
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3390:Mux$682 [1]
+      New connections: { $auto$rtlil.cc:3390:Mux$682 [3:2] $auto$rtlil.cc:3390:Mux$682 [0] } = { $auto$rtlil.cc:3390:Mux$682 [1] $auto$rtlil.cc:3390:Mux$682 [1] 1'1 }
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 5 changes.
+
+4.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 166 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.19.14. Executing OPT_SHARE pass.
+
+4.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+4.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+<suppressed ~5 debug messages>
+Optimizing module tinylearn_top.
+
+4.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tinylearn_phase4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tinylearn_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+4.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tinylearn_phase4.
+  Optimizing cells in module \tinylearn_top.
+Performed a total of 0 changes.
+
+4.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 166 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.19.22. Executing OPT_SHARE pass.
+
+4.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+
+4.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+4.20. Executing TECHMAP pass (map to technology primitives).
+
+4.20.1. Executing Verilog-2005 frontend: C:\msys64\ucrt64\bin\../share/yosys/techmap.v
+Parsing Verilog input from `C:\msys64\ucrt64\bin\../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_90_alu for cells of type $alu.
+Using template $paramod$82dbbf18339f9c177cf323a2d12653b430c46f4d\_90_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$b52b1c34c6942a4262a8b287ee6ae3a092dfc180\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $dff.
+Using template $paramod$constmap:4700dd0864a20052c5af7bc43dd5a99bf9b14945$paramod$7fe1424d9d826b3a6286885bc851fafa5143be2b\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1296 debug messages>
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+<suppressed ~425 debug messages>
+Optimizing module tinylearn_top.
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 512 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Computing hashes of 459 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Computing hashes of 457 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+<suppressed ~165 debug messages>
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 55 cells.
+
+4.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 58 unused cells and 824 unused wires.
+<suppressed ~59 debug messages>
+
+4.21.5. Finished fast OPT passes.
+
+4.22. Executing ABC pass (technology mapping using ABC).
+
+4.22.1. Extracting gate netlist of module `\tinylearn_phase4' to `<abc-temp-dir>/input.blif'..
+
+4.22.1.1. Executed ABC.
+Extracted 353 gates and 402 wires to a netlist network with 48 inputs and 48 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       47
+ABC RESULTS:            ANDNOT cells:       20
+ABC RESULTS:               MUX cells:       24
+ABC RESULTS:              NAND cells:       76
+ABC RESULTS:               NOR cells:       15
+ABC RESULTS:               NOT cells:        7
+ABC RESULTS:                OR cells:       16
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:              XNOR cells:       16
+ABC RESULTS:               XOR cells:       12
+ABC RESULTS:        internal signals:      306
+ABC RESULTS:           input signals:       48
+ABC RESULTS:          output signals:       48
+Removing temp directory.
+
+4.22.2. Extracting gate netlist of module `\tinylearn_top' to `<abc-temp-dir>/input.blif'..
+
+4.22.2.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tinylearn_phase4.
+Optimizing module tinylearn_top.
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tinylearn_phase4'.
+Computing hashes of 284 cells of `\tinylearn_phase4'.
+Finding duplicate cells in `\tinylearn_phase4'.
+Finding identical cells in module `\tinylearn_top'.
+Computing hashes of 1 cells of `\tinylearn_top'.
+Finding duplicate cells in `\tinylearn_top'.
+Removed a total of 0 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tinylearn_phase4..
+Finding unused cells or wires in module \tinylearn_top..
+Removed 0 unused cells and 307 unused wires.
+<suppressed ~3 debug messages>
+
+4.23.5. Finished fast OPT passes.
+
+4.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `tinylearn_top'. Setting top module to tinylearn_top.
+
+4.24.1. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Used module:     \tinylearn_phase4
+
+4.24.2. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Used module:     \tinylearn_phase4
+Removed 0 unused modules.
+
+4.25. Printing statistics.
+
+=== tinylearn_phase4 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      247 wires
+      314 wire bits
+       19 public wires
+       56 public wire bits
+        8 ports
+       11 port bits
+      284 cells
+       20   $_ANDNOT_
+       47   $_AND_
+       10   $_DFF_P_
+       24   $_MUX_
+       76   $_NAND_
+       15   $_NOR_
+        7   $_NOT_
+        5   $_ORNOT_
+       16   $_OR_
+       35   $_SDFFE_PP0P_
+        1   $_SDFF_PP0_
+       16   $_XNOR_
+       12   $_XOR_
+
+=== tinylearn_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+       27 wire bits
+       10 public wires
+       27 public wire bits
+        3 ports
+       17 port bits
+        1 submodules
+        1   tinylearn_phase4
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      284 tinylearn_top
+      284 tinylearn_phase4
+
+        +----------Count including submodules.
+        | 
+      257 wires
+      341 wire bits
+       29 public wires
+       83 public wire bits
+       11 ports
+       28 port bits
+        - memories
+        - memory bits
+        - processes
+      284 cells
+       20   $_ANDNOT_
+       47   $_AND_
+       10   $_DFF_P_
+       24   $_MUX_
+       76   $_NAND_
+       15   $_NOR_
+        7   $_NOT_
+        5   $_ORNOT_
+       16   $_OR_
+       35   $_SDFFE_PP0P_
+        1   $_SDFF_PP0_
+       16   $_XNOR_
+       12   $_XOR_
+        1 submodules
+        1   tinylearn_phase4
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module tinylearn_phase4...
+Checking module tinylearn_top...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== tinylearn_phase4 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      247 wires
+      314 wire bits
+       19 public wires
+       56 public wire bits
+        8 ports
+       11 port bits
+      284 cells
+       20   $_ANDNOT_
+       47   $_AND_
+       10   $_DFF_P_
+       24   $_MUX_
+       76   $_NAND_
+       15   $_NOR_
+        7   $_NOT_
+        5   $_ORNOT_
+       16   $_OR_
+       35   $_SDFFE_PP0P_
+        1   $_SDFF_PP0_
+       16   $_XNOR_
+       12   $_XOR_
+
+=== tinylearn_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+       27 wire bits
+       10 public wires
+       27 public wire bits
+        3 ports
+       17 port bits
+        1 submodules
+        1   tinylearn_phase4
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      284 tinylearn_top
+      284 tinylearn_phase4
+
+        +----------Count including submodules.
+        | 
+      257 wires
+      341 wire bits
+       29 public wires
+       83 public wire bits
+       11 ports
+       28 port bits
+        - memories
+        - memory bits
+        - processes
+      284 cells
+       20   $_ANDNOT_
+       47   $_AND_
+       10   $_DFF_P_
+       24   $_MUX_
+       76   $_NAND_
+       15   $_NOR_
+        7   $_NOT_
+        5   $_ORNOT_
+       16   $_OR_
+       35   $_SDFFE_PP0P_
+        1   $_SDFF_PP0_
+       16   $_XNOR_
+       12   $_XOR_
+        1 submodules
+        1   tinylearn_phase4
+
+End of script. Logfile hash: 1289ef688d
+Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, x86_64-w64-mingw32-g++ 16.1.0 -march=nocona -msahf -mtune=generic -O2 -fstack-protector-strong -O3)
+Time spent: 2% 30x opt_expr (0 sec), 2% 24x opt_clean (0 sec), ...

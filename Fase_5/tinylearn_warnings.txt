@@ -1,0 +1,22 @@
+1069:    unmapped dff cell: $_DFF_N_
+1072:    unmapped dff cell: $_DFF_NN1_
+1073:    unmapped dff cell: $_DFF_NP0_
+1074:    unmapped dff cell: $_DFF_NP1_
+1077:    unmapped dff cell: $_DFF_PP0_
+1078:    unmapped dff cell: $_DFF_PP1_
+1079:    unmapped dff cell: $_DFFE_NN_
+1080:    unmapped dff cell: $_DFFE_NP_
+1081:    unmapped dff cell: $_DFFE_PN_
+1084:    unmapped dff cell: $_DFFSR_NNP_
+1085:    unmapped dff cell: $_DFFSR_NPN_
+1086:    unmapped dff cell: $_DFFSR_NPP_
+1088:    unmapped dff cell: $_DFFSR_PNP_
+1089:    unmapped dff cell: $_DFFSR_PPN_
+1090:    unmapped dff cell: $_DFFSR_PPP_
+1095:  mapped 45 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+1100:Warning: ABC: merged SCL conversion failed, falling back to liberty format
+1106:Warning: ABC: Merged scl conversion failed, using liberty format
+1211:ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+1217:ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+1324:   Chip area for module '\tinylearn_top': 2357.260800
+1327:Warnings: 2 unique messages, 2 total

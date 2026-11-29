@@ -1,0 +1,86 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, x86_64-w64-mingw32-g++ 16.1.0 -march=nocona -msahf -mtune=generic -O2 -fstack-protector-strong -O3)
+
+-- Running command `read_liberty -lib sky130_liberty/sky130_fd_sc_hd__tt_025C_1v80.lib; read_verilog tinylearn_sky130_mapped.v; hierarchy -top tinylearn_top; stat -liberty sky130_liberty/sky130_fd_sc_hd__tt_025C_1v80.lib' --
+
+1. Executing Liberty frontend: sky130_liberty/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: tinylearn_sky130_mapped.v
+Parsing Verilog input from `tinylearn_sky130_mapped.v' to AST representation.
+Generating RTLIL representation for module `\tinylearn_top'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+
+3.2. Analyzing design hierarchy..
+Top module:  \tinylearn_top
+Removed 0 unused modules.
+
+4. Printing statistics.
+
+=== tinylearn_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      283        - wires
+      337        - wire bits
+      283        - public wires
+      337        - public wire bits
+        3        - ports
+       17        - port bits
+      300 2.42E+03 cells
+        2   17.517   sky130_fd_sc_hd__a2111oi_0
+       16  120.115   sky130_fd_sc_hd__a211oi_1
+        1    7.507   sky130_fd_sc_hd__a21boi_0
+        3   22.522   sky130_fd_sc_hd__a21o_1
+       32  160.154   sky130_fd_sc_hd__a21oi_1
+        6    52.55   sky130_fd_sc_hd__a22o_1
+        1    7.507   sky130_fd_sc_hd__a22oi_1
+        2   12.512   sky130_fd_sc_hd__a31oi_1
+        1    8.758   sky130_fd_sc_hd__a41oi_1
+        4   25.024   sky130_fd_sc_hd__and2_0
+       10   37.536   sky130_fd_sc_hd__clkinv_1
+       46  920.883   sky130_fd_sc_hd__dfxtp_1
+        2   12.512   sky130_fd_sc_hd__lpflow_inputiso1p_1
+        2   12.512   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        1    10.01   sky130_fd_sc_hd__maj3_1
+        4   40.038   sky130_fd_sc_hd__mux2i_1
+        1   22.522   sky130_fd_sc_hd__mux4_2
+       33  123.869   sky130_fd_sc_hd__nand2_1
+        1    6.256   sky130_fd_sc_hd__nand2b_1
+        4   20.019   sky130_fd_sc_hd__nand3_1
+        8   60.058   sky130_fd_sc_hd__nand3b_1
+        4   25.024   sky130_fd_sc_hd__nand4_1
+        5   43.792   sky130_fd_sc_hd__nand4b_1
+       42  157.651   sky130_fd_sc_hd__nor2_1
+        7   35.034   sky130_fd_sc_hd__nor3_1
+        1    7.507   sky130_fd_sc_hd__nor3b_1
+        1    6.256   sky130_fd_sc_hd__nor4_1
+        4   30.029   sky130_fd_sc_hd__o211ai_1
+        5   37.536   sky130_fd_sc_hd__o21a_1
+       15   75.072   sky130_fd_sc_hd__o21ai_0
+        5   37.536   sky130_fd_sc_hd__o21bai_1
+        1    8.758   sky130_fd_sc_hd__o311ai_0
+        2   15.014   sky130_fd_sc_hd__o31ai_1
+        1    8.758   sky130_fd_sc_hd__o41ai_1
+        2   12.512   sky130_fd_sc_hd__or3_1
+        4   35.034   sky130_fd_sc_hd__or3b_1
+       17  148.893   sky130_fd_sc_hd__xnor2_1
+        4   35.034   sky130_fd_sc_hd__xor2_1
+
+   Chip area for module '\tinylearn_top': 2419.820800
+     of which used for sequential elements: 920.883200 (38.06%)
+
+End of script. Logfile hash: 9248aa8f59
+Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, x86_64-w64-mingw32-g++ 16.1.0 -march=nocona -msahf -mtune=generic -O2 -fstack-protector-strong -O3)
+Time spent: 20% 2x read_verilog (0 sec), 20% 2x read_liberty (0 sec), ...

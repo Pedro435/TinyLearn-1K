@@ -1,0 +1,467 @@
+VCD info: dumpfile tinylearn_phase5.vcd opened for output.
+==============================
+ TINYLEARN-1K - FASE 5
+ PRUEBAS DE INTEGRACION
+==============================
+
+PRUEBA 1: RESET
+Reset aplicado.
+
+PRUEBA 2: PRIMER APRENDIZAJE
+Prediction = 1
+DONE       = 1
+OK: Primera prediccion correcta.
+
+PRUEBA 3: SEGUNDA PREDICCION
+Prediction = 0
+DONE       = 1
+OK: Segunda prediccion correcta.
+
+PRUEBA 4: ACTUALIZACION POSITIVA
+Prediction = 0
+DONE       = 1
+OK: Prediccion previa a actualizacion correcta.
+
+PRUEBA 5: TRAIN DESACTIVADO
+Prediction = 1
+DONE       = 1
+OK: Prediccion sin entrenamiento correcta.
+
+PRUEBA 6: CONSERVACION SIN TRAIN
+Prediction = 1
+DONE       = 1
+OK: El modelo conservo su comportamiento.
+
+PRUEBA 7: APRENDIZAJE DEL PESO W0
+Prediction = 1
+DONE       = 1
+W0         = -1
+Bias       = -1
+OK: W0 cambio de 0 a -1.
+OK: Bias cambio de 0 a -1.
+
+PRUEBA 8: APRENDIZAJE DEL PESO W1
+Prediction = 0
+DONE       = 1
+OK: Prediction correcta para W1.
+W1         = 1
+Bias       = 0
+OK: W1 cambio de 0 a +1.
+OK: Bias cambio de -1 a 0.
+
+PRUEBA 9: APRENDIZAJE DEL PESO W2
+Prediction = 1
+DONE       = 1
+W0         = -1
+W1         = 1
+W2         = -1
+Bias       = -1
+OK: Prediction correcta para W2.
+OK: W2 cambio de 0 a -1.
+OK: W0 se conservo en -1.
+OK: W1 se conservo en +1.
+OK: Bias cambio de 0 a -1.
+
+PRUEBA 10: APRENDIZAJE DEL PESO W3
+Prediction = 0
+DONE = 1
+W0 = -1
+W1 = 1
+W2 = -1
+W3 = 1
+Bias = 0
+OK: Prediction correcta para W3.
+OK: W3 cambio de 0 a +1.
+OK: W0 se conservo en -1.
+OK: W1 se conservo en +1.
+OK: W2 se conservo en -1.
+OK: Bias cambio de -1 a 0.
+
+PRUEBA 11: HANDSHAKE START Y DONE
+OK: DONE se activo.
+OK: DONE genero un pulso.
+Fin de verificacion del handshake.
+
+PRUEBA 12: SATURACION DEL PESO EN +7
+OK: Prediction=0, se requiere incrementar W0.
+OK: W0 permanecio en +7.
+OK: Bias cambio de -8 a -7.
+
+PRUEBA 13: SATURACION DEL PESO EN -8
+OK: Prediction=1, se requiere disminuir W0.
+OK: W0 permanecio en -8.
+OK: W1 cambio de +7 a +6.
+OK: Bias cambio de +7 a +6.
+
+PRUEBA 14: REGRESION DE 16 COMBINACIONES
+OK MODELO: Entrada=0000 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=0000 Prediccion=0
+OK MODELO: Entrada=0001 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=0001 Prediccion=0
+OK MODELO: Entrada=0010 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=0010 Prediccion=0
+OK MODELO: Entrada=0011 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=0011 Prediccion=1
+OK MODELO: Entrada=0100 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=0100 Prediccion=0
+OK MODELO: Entrada=0101 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=0101 Prediccion=1
+OK MODELO: Entrada=0110 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=0110 Prediccion=1
+OK MODELO: Entrada=0111 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=0111 Prediccion=1
+OK MODELO: Entrada=1000 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=1000 Prediccion=0
+OK MODELO: Entrada=1001 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=1001 Prediccion=1
+OK MODELO: Entrada=1010 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=1010 Prediccion=1
+OK MODELO: Entrada=1011 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=1011 Prediccion=1
+OK MODELO: Entrada=1100 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=1100 Prediccion=1
+OK MODELO: Entrada=1101 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=1101 Prediccion=1
+OK MODELO: Entrada=1110 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=1110 Prediccion=1
+OK MODELO: Entrada=1111 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=1
+OK MODELO: W2=1
+OK MODELO: W3=1
+OK MODELO: Bias=-2
+OK: Entrada=1111 Prediccion=1
+Fin de primera regresion.
+
+PRUEBA 15: SEGUNDA CONFIGURACION DE PESOS
+OK MODELO: Entrada=0000 Prediccion=0
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=0000 Prediccion=0
+OK MODELO: Entrada=0001 Prediccion=0
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=0001 Prediccion=0
+OK MODELO: Entrada=0010 Prediccion=1
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=0010 Prediccion=1
+OK MODELO: Entrada=0011 Prediccion=1
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=0011 Prediccion=1
+OK MODELO: Entrada=0100 Prediccion=0
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=0100 Prediccion=0
+OK MODELO: Entrada=0101 Prediccion=0
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=0101 Prediccion=0
+OK MODELO: Entrada=0110 Prediccion=1
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=0110 Prediccion=1
+OK MODELO: Entrada=0111 Prediccion=1
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=0111 Prediccion=1
+OK MODELO: Entrada=1000 Prediccion=1
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=1000 Prediccion=1
+OK MODELO: Entrada=1001 Prediccion=0
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=1001 Prediccion=0
+OK MODELO: Entrada=1010 Prediccion=1
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=1010 Prediccion=1
+OK MODELO: Entrada=1011 Prediccion=1
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=1011 Prediccion=1
+OK MODELO: Entrada=1100 Prediccion=1
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=1100 Prediccion=1
+OK MODELO: Entrada=1101 Prediccion=0
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=1101 Prediccion=0
+OK MODELO: Entrada=1110 Prediccion=1
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=1110 Prediccion=1
+OK MODELO: Entrada=1111 Prediccion=1
+OK MODELO: W0=-1
+OK MODELO: W1=2
+OK MODELO: W2=0
+OK MODELO: W3=1
+OK MODELO: Bias=-1
+OK: Entrada=1111 Prediccion=1
+Fin de segunda regresion.
+
+PRUEBA 16: ENTRENAMIENTO Y CONVERGENCIA
+OK MODELO: W0=0
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=0
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Pesos y bias convergieron.
+
+VERIFICACION DESPUES DEL ENTRENAMIENTO
+OK MODELO: Entrada=0000 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=0000 Prediccion=0
+OK MODELO: Entrada=0001 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=0001 Prediccion=1
+OK MODELO: Entrada=0010 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=0010 Prediccion=0
+OK MODELO: Entrada=0011 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=0011 Prediccion=1
+OK MODELO: Entrada=0100 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=0100 Prediccion=0
+OK MODELO: Entrada=0101 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=0101 Prediccion=1
+OK MODELO: Entrada=0110 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=0110 Prediccion=0
+OK MODELO: Entrada=0111 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=0111 Prediccion=1
+OK MODELO: Entrada=1000 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=1000 Prediccion=0
+OK MODELO: Entrada=1001 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=1001 Prediccion=1
+OK MODELO: Entrada=1010 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=1010 Prediccion=0
+OK MODELO: Entrada=1011 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=1011 Prediccion=1
+OK MODELO: Entrada=1100 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=1100 Prediccion=0
+OK MODELO: Entrada=1101 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=1101 Prediccion=1
+OK MODELO: Entrada=1110 Prediccion=0
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=1110 Prediccion=0
+OK MODELO: Entrada=1111 Prediccion=1
+OK MODELO: W0=1
+OK MODELO: W1=0
+OK MODELO: W2=0
+OK MODELO: W3=0
+OK MODELO: Bias=-1
+OK: Entrada=1111 Prediccion=1
+Fin de prueba de entrenamiento.
+
+==============================
+ FIN DE PRUEBAS DE INTEGRACION
+==============================
+tinylearn_phase5_tb.v:885: $finish called at 6935000 (1ps)

@@ -1,0 +1,5 @@
+Area total: 2357.2608 um2
+Area NAND2: 3.7536 um2
+GE estimados: 628.0
+Flip-flops: 45
+Biblioteca: SKY130 FD SC HD

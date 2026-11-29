@@ -1,0 +1,35 @@
+# Ejecutables y archivos temporales
+*.exe
+*.o
+*.out
+*.vvp
+phase5_sim
+phase5_opt1_sim
+tinylearn_mapped_sim
+top_check
+
+# Bibliotecas completas y repositorios de PDK
+Fase_5/sky130_hd_reference/
+Fase_5/skywater-pdk/
+
+# Archivos temporales de simulación
+*.log
+*.tmp
+
+# Respaldos locales
+Fase_5/respaldo_sky130_20261128/
+
+# Bancos de prueba intermedios
+Fase_5/tinylearn_phase5_tb_v1.v
+Fase_5/tinylearn_phase5_tb_v2.v
+Fase_5/tinylearn_phase5_tb_v3.v
+Fase_5/tinylearn_phase5_tb_v4.v
+Fase_5/tinylearn_phase5_tb_v5.v
+Fase_5/tinylearn_phase5_tb_v6.v
+Fase_5/tinylearn_phase5_tb_v7.v
+Fase_5/tinylearn_phase5_tb_v8.v
+Fase_5/tinylearn_phase5_tb_v9.v
+Fase_5/tinylearn_phase5_tb_v10.v
+Fase_5/tinylearn_phase5_tb_v11.v
+Fase_5/tinylearn_phase5_tb_v12.v
+Fase_5/tinylearn_phase5_tb_v13.v

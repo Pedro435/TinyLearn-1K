@@ -1,0 +1,28 @@
+[*]
+[*] GTKWave Analyzer v3.3.128 (w)1999-2026 BSI
+[*] Fri Nov 27 23:28:49 2026
+[*]
+[dumpfile] "C:\msys64\home\ASUS\Verilog\Practica01_AND\TinyLearn-1K_Entrega\Fase_5\tinylearn_phase5.vcd"
+[dumpfile_mtime] "Fri Nov 27 23:18:48 2026"
+[dumpfile_size] 3101
+[savefile] "C:\msys64\home\ASUS\Verilog\Practica01_AND\TinyLearn-1K_Entrega\Fase_5\tinylearn_phase5.vcd.gtkw"
+[timestart] 0
+[size] 1920 973
+[pos] -123 -120
+*-15.338749 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tinylearn_phase5_tb.
+[sst_width] 280
+[signals_width] 140
+[sst_expanded] 1
+[sst_vpaned_height] 286
+@28
+tinylearn_phase5_tb.dut.clk
+@22
+tinylearn_phase5_tb.dut.ui_in[7:0]
+tinylearn_phase5_tb.dut.uo_out[7:0]
+@28
+tinylearn_phase5_tb.dut.prediction
+@29
+tinylearn_phase5_tb.dut.done
+[pattern_trace] 1
+[pattern_trace] 0
