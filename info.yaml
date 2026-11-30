@@ -20,7 +20,7 @@ pinout:
   ui[4]: "LABEL"
   ui[5]: "TRAIN"
   ui[6]: "START"
-  ui[7]: "RESET"
+  ui[7]: ""
   uo[0]: "PREDICTION"
   uo[1]: "DONE"
   uo[2]: ""
