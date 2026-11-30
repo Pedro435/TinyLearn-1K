@@ -1,0 +1,41 @@
+# Tiny Tapeout project information
+project:
+  title: "TinyLearn-1K"
+  author: "Pedro Javier Alvarez Lara"
+  discord: ""
+  description: "Perceptron digital de cuatro entradas con entrenamiento secuencial y pesos de punto fijo."
+  language: "Verilog"
+  clock_hz: 1000000
+  tiles: "1x1"
+  top_module: "tt_um_pedro435_tinylearn_1k"
+  source_files:
+    - "project.v"
+    - "tinylearn_phase4_opt1.v"
+
+pinout:
+  ui[0]: "X0"
+  ui[1]: "X1"
+  ui[2]: "X2"
+  ui[3]: "X3"
+  ui[4]: "LABEL"
+  ui[5]: "TRAIN"
+  ui[6]: "START"
+  ui[7]: "RESET"
+  uo[0]: "PREDICTION"
+  uo[1]: "DONE"
+  uo[2]: ""
+  uo[3]: ""
+  uo[4]: ""
+  uo[5]: ""
+  uo[6]: ""
+  uo[7]: ""
+  uio[0]: ""
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+yaml_version: 6
