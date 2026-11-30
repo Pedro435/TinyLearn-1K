@@ -1,9 +1,10 @@
 # REPORTE TÉCNICO — TINYLEARN-1K
-## Fase 5: Implementación y evaluación de un perceptrón digital en Verilog
+
+## Fase 5: Implementación y evaluación de un perceptrón digital en Verilog HDL
 
 ### 1. Introducción
 
-Este proyecto presenta el desarrollo de un perceptrón digital implementado mediante Verilog HDL. El sistema realiza operaciones de predicción y actualización de pesos mediante una arquitectura secuencial controlada por una máquina de estados finitos.
+Este proyecto presenta el desarrollo de un perceptrón digital implementado mediante Verilog HDL. El sistema realiza operaciones de predicción y actualización de pesos mediante una arquitectura secuencial controlada por una máquina de estados finitos (FSM).
 
 La Fase 5 integra la validación funcional del diseño RTL y su síntesis tecnológica utilizando la biblioteca de celdas estándar SKY130 HD.
 
@@ -32,6 +33,7 @@ La arquitectura ejecuta el cálculo de la suma ponderada y determina la predicci
 - Yosys para síntesis lógica.
 - Biblioteca SKY130 HD Standard Cells.
 - GTKWave para visualización de señales.
+- GitHub Actions para automatización de pruebas.
 
 ### 5. Metodología de validación
 
@@ -42,8 +44,8 @@ La validación incluyó pruebas de predicción, entrenamiento, actualización de
 La simulación de la versión optimizada terminó mostrando:
 
 - Fin de prueba de entrenamiento.
-- FIN DE PRUEBAS DE INTEGRACION.
-- Finalización mediante la instrucción $finish.
+- Finalización de las pruebas de integración.
+- Finalización mediante la instrucción `$finish`.
 - Ausencia de mensajes ERROR en la salida observada.
 
 Estos resultados respaldan la validación funcional del modelo RTL bajo los escenarios incluidos en el banco de pruebas.
@@ -95,7 +97,7 @@ Se intentó realizar una simulación funcional del netlist físico con los model
 
 Durante ese intento se observaron valores desconocidos (X) en las salidas y no se detectó la señal DONE. Por lo tanto, esta prueba no se considera aprobada y la validación funcional del netlist físico queda pendiente.
 
-Es importante distinguir entre la simulación RTL aprobada y la simulación física pendiente de resolver.
+Es importante distinguir entre la simulación RTL completada y la simulación funcional del netlist físico pendiente de resolver.
 
 ### 10. Conclusiones
 
@@ -109,34 +111,32 @@ La comprobación estructural del netlist no reportó problemas. Sin embargo, la 
 
 ### 11. Archivos de evidencia
 
-- tinylearn_top.v
-- tinylearn_phase4_original.v
-- tinylearn_phase4_opt1.v
-- tinylearn_phase5_tb.v
-- tinylearn_phase5_results.txt
-- tinylearn_mapped.v
-- tinylearn_mapped_report.txt
-- tinylearn_netlist_check.txt
-- tinylearn_ge_summary.txt
+Los archivos principales se encuentran en la carpeta `Fase_5/`:
+
+- `tinylearn_top.v`
+- `tinylearn_phase4_original.v`
+- `tinylearn_phase4_opt1.v`
+- `tinylearn_phase5_tb.v`
+- `tinylearn_phase5_results.txt`
+- `tinylearn_sky130_mapped.v`
+- `tinylearn_sky130_report.txt`
+- `tinylearn_netlist_check.txt`
+- `tinylearn_ge_summary.txt`
+- `tinylearn_phase5.vcd`
 
 ### 12. Estado del proyecto
 
-- Simulación funcional RTL: completada.
+- Simulación funcional RTL: completada para los escenarios del banco de pruebas.
 - Síntesis y mapeo SKY130 HD: completados.
 - Verificación estructural del netlist: completada.
 - Simulación funcional del netlist físico: pendiente de validación definitiva.
-- 
-### 13. Validación automatizada mediante GitHub Actions
 
-Se ejecutó correctamente el flujo de integración continua (CI) mediante GitHub Actions.
+### 13. Integración continua mediante GitHub Actions
 
-Resultados:
-- Ejecución automática del workflow: completada.
-- Compilación del diseño RTL: aprobada.
-- Pruebas RTL automatizadas: aprobadas.
-- Estado del workflow: exitoso (Success).
+El repositorio incluye un flujo de integración continua que instala Icarus Verilog, compila el diseño RTL y ejecuta el banco de pruebas.
 
-Esta ejecución confirma que el diseño RTL superó las pruebas automatizadas configuradas en el repositorio.
+El resultado exitoso de una ejecución confirma que el diseño RTL superó las pruebas automatizadas configuradas para esa ejecución.
 
 La aprobación del workflow no representa por sí misma la validación funcional del netlist físico SKY130 HD. Esta última permanece pendiente de validación definitiva.
 
+[Consultar ejecuciones de GitHub Actions](https://github.com/Pedro435/TinyLearn-1K/actions)
