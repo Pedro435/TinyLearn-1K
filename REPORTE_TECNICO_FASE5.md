@@ -125,3 +125,18 @@ La comprobación estructural del netlist no reportó problemas. Sin embargo, la 
 - Síntesis y mapeo SKY130 HD: completados.
 - Verificación estructural del netlist: completada.
 - Simulación funcional del netlist físico: pendiente de validación definitiva.
+- 
+### 13. Validación automatizada mediante GitHub Actions
+
+Se ejecutó correctamente el flujo de integración continua (CI) mediante GitHub Actions.
+
+Resultados:
+- Ejecución automática del workflow: completada.
+- Compilación del diseño RTL: aprobada.
+- Pruebas RTL automatizadas: aprobadas.
+- Estado del workflow: exitoso (Success).
+
+Esta ejecución confirma que el diseño RTL superó las pruebas automatizadas configuradas en el repositorio.
+
+La aprobación del workflow no representa por sí misma la validación funcional del netlist físico SKY130 HD. Esta última permanece pendiente de validación definitiva.
+
